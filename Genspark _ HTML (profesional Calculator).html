@@ -1,0 +1,478 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Professional Football Trading Platform</title>
+    <link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.4.0/css/all.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <style>
+        :root {
+            --primary-bg: #0f0f0f;
+            --secondary-bg: #1a1a1a;
+            --card-bg: #262626;
+            --accent-cyan: #00ffff;
+            --accent-lime: #00ff00;
+            --accent-gold: #ffd700;
+            --text-primary: #ffffff;
+            --text-secondary: #b3b3b3;
+            --success: #10b981;
+            --danger: #ef4444;
+            --warning: #f59e0b;
+        }
+
+        body {
+            background: linear-gradient(135deg, #0f0f0f 0%, #1a1a1a 100%);
+            color: var(--text-primary);
+            min-height: 100vh;
+        }
+
+        .gradient-card {
+            background: linear-gradient(145deg, #262626, #1a1a1a);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+        }
+
+        .neon-border {
+            border: 2px solid var(--accent-cyan);
+            box-shadow: 0 0 15px rgba(0, 255, 255, 0.4);
+        }
+
+        .glass-effect {
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .metric-card {
+            background: linear-gradient(135deg, rgba(0, 255, 255, 0.1), rgba(0, 255, 0, 0.1));
+            border: 1px solid rgba(0, 255, 255, 0.3);
+        }
+
+        .profit-glow {
+            text-shadow: 0 0 10px var(--success);
+            color: var(--success);
+        }
+
+        .danger-glow {
+            text-shadow: 0 0 10px var(--danger);
+            color: var(--danger);
+        }
+
+        input, select {
+            background: var(--card-bg);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            color: var(--text-primary);
+        }
+
+        input:focus, select:focus {
+            border-color: var(--accent-cyan);
+            box-shadow: 0 0 0 2px rgba(0, 255, 255, 0.2);
+            outline: none;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, var(--accent-cyan), var(--accent-lime));
+            color: #000;
+            font-weight: bold;
+            transition: all 0.3s ease;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 20px rgba(0, 255, 255, 0.3);
+        }
+
+        .btn-secondary {
+            background: linear-gradient(135deg, #374151, #4b5563);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            color: var(--text-primary);
+            transition: all 0.3s ease;
+        }
+
+        .btn-secondary:hover {
+            background: linear-gradient(135deg, #4b5563, #6b7280);
+        }
+
+        /* Main Dashboard Styles */
+        .dashboard-nav {
+            background: var(--secondary-bg);
+            border-bottom: 2px solid rgba(0, 255, 255, 0.3);
+        }
+
+        .nav-tab {
+            background: transparent;
+            border: none;
+            color: var(--text-secondary);
+            padding: 1rem 1.5rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            border-bottom: 3px solid transparent;
+            position: relative;
+        }
+
+        .nav-tab:hover {
+            color: var(--accent-cyan);
+            background: rgba(0, 255, 255, 0.1);
+        }
+
+        .nav-tab.active {
+            color: var(--accent-cyan);
+            border-bottom-color: var(--accent-cyan);
+            background: rgba(0, 255, 255, 0.1);
+            text-shadow: 0 0 10px var(--accent-cyan);
+        }
+
+        .tab-content {
+            display: none;
+            min-height: calc(100vh - 120px);
+            padding: 2rem;
+        }
+
+        .tab-content.active {
+            display: block;
+        }
+
+        /* Calculator Styles */
+        .calculator-wrapper {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        /* Coming Soon Styles */
+        .coming-soon {
+            text-align: center;
+            padding: 4rem 2rem;
+            color: var(--text-secondary);
+        }
+
+        .coming-soon h2 {
+            color: var(--accent-cyan);
+            font-size: 2rem;
+            margin-bottom: 1rem;
+            text-shadow: 0 0 10px var(--accent-cyan);
+        }
+
+        .coming-soon p {
+            font-size: 1.2rem;
+            margin-bottom: 2rem;
+        }
+
+        .coming-soon-icon {
+            font-size: 6rem;
+            color: var(--accent-lime);
+            margin-bottom: 2rem;
+            opacity: 0.7;
+        }
+
+        /* Guide Styles */
+        .guide-section {
+            background: var(--card-bg);
+            border-radius: 0.5rem;
+            padding: 1.5rem;
+            margin-bottom: 2rem;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .guide-section h3 {
+            color: var(--accent-cyan);
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+            text-shadow: 0 0 5px var(--accent-cyan);
+        }
+
+        .guide-section h4 {
+            color: var(--accent-lime);
+            font-size: 1.2rem;
+            margin: 1rem 0 0.5rem 0;
+        }
+
+        .guide-section p, .guide-section li {
+            color: var(--text-secondary);
+            line-height: 1.6;
+            margin-bottom: 0.5rem;
+        }
+
+        .guide-section ul {
+            margin-left: 1rem;
+        }
+
+        .highlight {
+            color: var(--accent-gold);
+            font-weight: bold;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .dashboard-nav {
+                overflow-x: auto;
+                white-space: nowrap;
+            }
+            
+            .nav-tab {
+                display: inline-block;
+                min-width: 120px;
+                text-align: center;
+            }
+            
+            .tab-content {
+                padding: 1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="min-h-screen">
+        <!-- Header -->
+        <header class="dashboard-nav">
+            <div class="container mx-auto">
+                <div class="flex justify-between items-center py-4 px-4">
+                    <h1 class="text-2xl font-bold text-white">
+                        <i class="fas fa-chart-line text-cyan-400 mr-2"></i>
+                        Professional Football Trading Platform
+                    </h1>
+                    <div class="text-sm text-gray-400">
+                        <i class="fas fa-futbol mr-1"></i>
+                        Advanced Analytics & Trading Tools
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <!-- Navigation Tabs -->
+        <nav class="dashboard-nav border-t border-gray-700">
+            <div class="container mx-auto px-4">
+                <div class="flex">
+                    <button class="nav-tab active" data-tab="calculator">
+                        <i class="fas fa-calculator mr-2"></i>
+                        Back/Lay Calculator
+                    </button>
+                    <button class="nav-tab" data-tab="pre-match">
+                        <i class="fas fa-analytics mr-2"></i>
+                        Pre-Match Analyzer
+                    </button>
+                    <button class="nav-tab" data-tab="in-play">
+                        <i class="fas fa-play-circle mr-2"></i>
+                        In-Play Analyzer
+                    </button>
+                    <button class="nav-tab" data-tab="strategy">
+                        <i class="fas fa-chess mr-2"></i>
+                        Strategy Builder
+                    </button>
+                    <button class="nav-tab" data-tab="guide">
+                        <i class="fas fa-book mr-2"></i>
+                        Guide
+                    </button>
+                </div>
+            </div>
+        </nav>
+
+        <!-- Tab Content -->
+        <main class="container mx-auto">
+            <!-- Professional Back/Lay Calculator -->
+            <div id="calculator-content" class="tab-content active">
+                <div class="calculator-wrapper">
+                    <!-- This will contain the existing calculator -->
+                    <div id="calculator-placeholder">
+                        <div class="gradient-card rounded-lg p-6">
+                            <h2 class="text-2xl font-bold text-center mb-6 text-cyan-400">
+                                <i class="fas fa-calculator mr-2"></i>
+                                Professional Back/Lay Calculator
+                            </h2>
+                            <div class="text-center text-gray-400">
+                                <i class="fas fa-spinner fa-spin text-4xl mb-4"></i>
+                                <p>Loading Calculator...</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Pre-Match Analyzer (Dixon Strat) -->
+            <div id="pre-match-content" class="tab-content">
+                <div id="dixon-strat-container">
+                    <!-- Dixon Strat will be inserted here -->
+                    <div class="gradient-card rounded-lg p-6">
+                        <h2 class="text-2xl font-bold text-center mb-6 text-cyan-400">
+                            <i class="fas fa-analytics mr-2"></i>
+                            Pre-Match Analyzer (Dixon Strat 11.0)
+                        </h2>
+                        <div class="text-center text-gray-400">
+                            <i class="fas fa-spinner fa-spin text-4xl mb-4"></i>
+                            <p>Loading Advanced Poisson Model...</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- In-Play Analyzer (Coming Soon) -->
+            <div id="in-play-content" class="tab-content">
+                <div class="coming-soon">
+                    <div class="coming-soon-icon">
+                        <i class="fas fa-play-circle"></i>
+                    </div>
+                    <h2>In-Play Analyzer</h2>
+                    <p>Advanced live match analysis and trading opportunities</p>
+                    <div class="glass-effect rounded-lg p-6 inline-block">
+                        <h3 class="text-lime-400 mb-3">Coming Soon Features:</h3>
+                        <ul class="text-left space-y-2">
+                            <li><i class="fas fa-check text-green-500 mr-2"></i>Real-time probability updates</li>
+                            <li><i class="fas fa-check text-green-500 mr-2"></i>Live market movement analysis</li>
+                            <li><i class="fas fa-check text-green-500 mr-2"></i>Momentum-based trading signals</li>
+                            <li><i class="fas fa-check text-green-500 mr-2"></i>Event-driven probability shifts</li>
+                            <li><i class="fas fa-check text-green-500 mr-2"></i>Automated alert system</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Trading Strategy Builder (Coming Soon) -->
+            <div id="strategy-content" class="tab-content">
+                <div class="coming-soon">
+                    <div class="coming-soon-icon">
+                        <i class="fas fa-chess"></i>
+                    </div>
+                    <h2>Trading Strategy Builder</h2>
+                    <p>Create and backtest custom trading strategies</p>
+                    <div class="glass-effect rounded-lg p-6 inline-block">
+                        <h3 class="text-lime-400 mb-3">Coming Soon Features:</h3>
+                        <ul class="text-left space-y-2">
+                            <li><i class="fas fa-check text-green-500 mr-2"></i>Strategy template library</li>
+                            <li><i class="fas fa-check text-green-500 mr-2"></i>Custom rule builder</li>
+                            <li><i class="fas fa-check text-green-500 mr-2"></i>Historical backtesting</li>
+                            <li><i class="fas fa-check text-green-500 mr-2"></i>Risk management tools</li>
+                            <li><i class="fas fa-check text-green-500 mr-2"></i>Performance analytics</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Guide -->
+            <div id="guide-content" class="tab-content">
+                <div class="max-w-4xl mx-auto">
+                    <h2 class="text-3xl font-bold text-center mb-8 text-cyan-400">
+                        <i class="fas fa-book mr-2"></i>
+                        Professional Trading Guide
+                    </h2>
+
+                    <!-- Calculator Guide -->
+                    <div class="guide-section">
+                        <h3><i class="fas fa-calculator mr-2"></i>Back/Lay Calculator Guide</h3>
+                        
+                        <h4>Understanding Back/Lay Trading</h4>
+                        <p>Back and Lay betting forms the foundation of betting exchange trading. Here's how it works:</p>
+                        <ul>
+                            <li><span class="highlight">Back Betting:</span> Traditional betting - you bet ON something to happen</li>
+                            <li><span class="highlight">Lay Betting:</span> Opposite betting - you bet AGAINST something happening</li>
+                            <li><span class="highlight">Green Book:</span> Achieving guaranteed profit regardless of outcome</li>
+                        </ul>
+
+                        <h4>Calculator Modes</h4>
+                        <p><span class="highlight">Manual Mode:</span> Enter all values manually to calculate potential profits and analyze arbitrage opportunities.</p>
+                        <p><span class="highlight">Auto Green-Up Mode:</span> Calculate the exact stake needed to guarantee profit:</p>
+                        <ul>
+                            <li><span class="highlight">Lay First:</span> You laid a bet first, now calculate back stake needed</li>
+                            <li><span class="highlight">Back First:</span> You backed a bet first, now calculate lay stake needed</li>
+                        </ul>
+
+                        <h4>Key Metrics</h4>
+                        <ul>
+                            <li><span class="highlight">Liability:</span> Maximum amount you can lose on a lay bet</li>
+                            <li><span class="highlight">Commission:</span> Exchange fee (typically 2-5%)</li>
+                            <li><span class="highlight">Yield %:</span> Return on investment percentage</li>
+                            <li><span class="highlight">Green Book Profit:</span> Guaranteed profit amount</li>
+                        </ul>
+
+                        <h4>Trading Tips</h4>
+                        <ul>
+                            <li>Always factor in commission when calculating profits</li>
+                            <li>Use manual mode to explore different scenarios</li>
+                            <li>Green-up when you have favorable odds movement</li>
+                            <li>Monitor yield % to ensure profitable trades</li>
+                        </ul>
+                    </div>
+
+                    <!-- Pre-Match Analyzer Guide -->
+                    <div class="guide-section">
+                        <h3><i class="fas fa-analytics mr-2"></i>Pre-Match Analyzer (Dixon Strat) Guide</h3>
+                        
+                        <h4>What is the Dixon Strat Model?</h4>
+                        <p>The Dixon Strat is an advanced <span class="highlight">Poisson distribution model</span> that calculates match probabilities based on team statistics and performance data. It's widely used by professional football analysts and traders.</p>
+
+                        <h4>How It Works</h4>
+                        <ul>
+                            <li><span class="highlight">Attack Strength:</span> Calculates how many goals a team is likely to score</li>
+                            <li><span class="highlight">Defense Strength:</span> Determines how likely a team is to concede goals</li>
+                            <li><span class="highlight">Home Advantage:</span> Factors in the statistical advantage of playing at home</li>
+                            <li><span class="highlight">Poisson Distribution:</span> Uses mathematical probability to predict outcomes</li>
+                        </ul>
+
+                        <h4>Key Features</h4>
+                        <ul>
+                            <li><span class="highlight">Match Probabilities:</span> Home Win, Draw, Away Win percentages</li>
+                            <li><span class="highlight">Goals Markets:</span> Over/Under predictions for different goal thresholds</li>
+                            <li><span class="highlight">Both Teams to Score:</span> BTTS probability calculations</li>
+                            <li><span class="highlight">Value Betting:</span> Identifies when bookmaker odds differ from calculated probabilities</li>
+                        </ul>
+
+                        <h4>How to Use</h4>
+                        <ul>
+                            <li>Enter team statistics (goals scored/conceded, games played)</li>
+                            <li>Set league averages and home advantage factors</li>
+                            <li>Click "Calculate" to generate probabilities</li>
+                            <li>Compare results with bookmaker odds to find value</li>
+                            <li>Use the calculator to determine optimal stake sizes</li>
+                        </ul>
+
+                        <h4>Trading Strategy</h4>
+                        <ul>
+                            <li><span class="highlight">Value Identification:</span> Look for significant differences between model predictions and market odds</li>
+                            <li><span class="highlight">Market Timing:</span> Use pre-match analysis to plan your trading strategy</li>
+                            <li><span class="highlight">Risk Management:</span> Never bet more than you can afford to lose</li>
+                            <li><span class="highlight">Record Keeping:</span> Track your predictions vs actual results</li>
+                        </ul>
+                    </div>
+
+                    <!-- General Trading Tips -->
+                    <div class="guide-section">
+                        <h3><i class="fas fa-lightbulb mr-2"></i>Professional Trading Tips</h3>
+                        
+                        <h4>Risk Management</h4>
+                        <ul>
+                            <li>Never risk more than 2-5% of your bankroll on a single trade</li>
+                            <li>Always use stop-losses and profit targets</li>
+                            <li>Diversify across different matches and markets</li>
+                            <li>Keep detailed records of all trades</li>
+                        </ul>
+
+                        <h4>Market Analysis</h4>
+                        <ul>
+                            <li>Compare multiple bookmaker odds for the best value</li>
+                            <li>Monitor market movements and volume</li>
+                            <li>Look for opportunities around team news and lineups</li>
+                            <li>Consider weather conditions and pitch factors</li>
+                        </ul>
+
+                        <h4>Psychology</h4>
+                        <ul>
+                            <li>Stick to your trading plan and avoid emotional decisions</li>
+                            <li>Accept losses as part of the process</li>
+                            <li>Don't chase losses with bigger stakes</li>
+                            <li>Take regular breaks to maintain focus</li>
+                        </ul>
+                    </div>
+
+                    <!-- Disclaimer -->
+                    <div class="guide-section">
+                        <h3><i class="fas fa-exclamation-triangle mr-2"></i>Important Disclaimer</h3>
+                        <p>Trading involves risk and you should never trade with money you cannot afford to lose. Past performance is not indicative of future results. Always gamble responsibly and within your means. This tool is for educational and analysis purposes only.</p>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
